@@ -1,0 +1,13 @@
+.tox
+*.egg-info
+dist
+build
+.coverage*
+.venv
+htmlcov
+_build/
+*.pyc
+.eggs
+.cache
+.pytest_cache
+pip-wheel-metadata
