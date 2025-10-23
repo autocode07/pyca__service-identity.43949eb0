@@ -58,11 +58,11 @@ class URIMismatch(object):
 
 
 @attr.s
+@attr.s
 class IPAddressMismatch(object):
     """
     No matching IPAddressPattern could be found.
     """
-
     mismatched_id = attr.ib()
 
 
