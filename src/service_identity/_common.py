@@ -264,11 +264,11 @@ class DNS_ID(object):
 
         if any(ord(c) > 127 for c in hostname):
             if idna:
-                ascii_id = idna.encode(hostname)
-            else:
                 raise ImportError(
                     "idna library is required for non-ASCII IDs."
                 )
+            else:
+                ascii_id = idna.encode(hostname)
         else:
             ascii_id = hostname.encode("ascii")
 
