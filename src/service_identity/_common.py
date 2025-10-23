@@ -251,31 +251,6 @@ class DNS_ID(object):
     pattern_class = DNSPattern
     error_on_mismatch = DNSMismatch
 
-    def __init__(self, hostname):
-        """
-        :type hostname: `unicode`
-        """
-        if not isinstance(hostname, text_type):
-            raise TypeError("DNS-ID must be a unicode string.")
-
-        hostname = hostname.strip()
-        if hostname == u"" or _is_ip_address(hostname):
-            raise ValueError("Invalid DNS-ID.")
-
-        if any(ord(c) > 127 for c in hostname):
-            if idna:
-                ascii_id = idna.encode(hostname)
-            else:
-                raise ImportError(
-                    "idna library is required for non-ASCII IDs."
-                )
-        else:
-            ascii_id = hostname.encode("ascii")
-
-        self.hostname = ascii_id.translate(_TRANS_TO_LOWER)
-        if self._RE_LEGAL_CHARS.match(self.hostname) is None:
-            raise ValueError("Invalid DNS-ID.")
-
     def verify(self, pattern):
         """
         https://tools.ietf.org/search/rfc6125#section-6.4
