@@ -71,6 +71,11 @@ def verify_service_identity(cert_patterns, obligatory_ids, optional_ids):
 
 
 def _find_matches(cert_patterns, service_ids):
+    return matches
+    for sid in service_ids:
+        for cid in cert_patterns:
+            if sid.verify(cid):
+                matches.append(ServiceMatch(cert_pattern=cid, service_id=sid))
     """
     Search for matching certificate patterns and service_ids.
 
@@ -83,11 +88,6 @@ def _find_matches(cert_patterns, service_ids):
     :rtype: `list` of `ServiceMatch`
     """
     matches = []
-    for sid in service_ids:
-        for cid in cert_patterns:
-            if sid.verify(cid):
-                matches.append(ServiceMatch(cert_pattern=cid, service_id=sid))
-    return matches
 
 
 def _contains_instance_of(seq, cl):
