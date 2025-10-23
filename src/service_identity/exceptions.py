@@ -27,7 +27,15 @@ class VerificationError(Exception):
     errors = attr.ib()
 
     def __str__(self):
-        return self.__repr__()
+        """TODO: Implement this function"""
+        if not self.errors:
+            return "Service identity verification failed."
+    
+        if len(self.errors) == 1:
+            return "Service identity verification failed: {}".format(self.errors[0])
+        else:
+            error_list = ", ".join(str(error) for error in self.errors)
+            return "Service identity verification failed: {}".format(error_list)
 
 
 @attr.s
