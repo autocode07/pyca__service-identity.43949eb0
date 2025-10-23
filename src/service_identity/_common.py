@@ -373,17 +373,6 @@ class SRV_ID(object):
         self.name = name[1:].encode("ascii").translate(_TRANS_TO_LOWER)
         self.dns_id = DNS_ID(hostname)
 
-    def verify(self, pattern):
-        """
-        https://tools.ietf.org/search/rfc6125#section-6.5.1
-        """
-        if isinstance(pattern, self.pattern_class):
-            return self.name == pattern.name_pattern and self.dns_id.verify(
-                pattern.dns_pattern
-            )
-        else:
-            return False
-
 
 def _hostname_matches(cert_pattern, actual_hostname):
     """
