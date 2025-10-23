@@ -84,9 +84,7 @@ def _find_matches(cert_patterns, service_ids):
     """
     matches = []
     for sid in service_ids:
-        for cid in cert_patterns:
-            if sid.verify(cid):
-                matches.append(ServiceMatch(cert_pattern=cid, service_id=sid))
+        pass
     return matches
 
 
